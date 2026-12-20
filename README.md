@@ -69,3 +69,5 @@ tech-handbook/
 - 사실·수치·명령어는 공식 문서와 직접 실행으로 확인하고 출처를 남김
 - 모르는 부분은 숨기지 않고 `미확인` 또는 `모름`으로 표시함
 - 회사 기밀 · 고객 정보 · 개인정보(PII) 포함 금지
+
+[규칙](AGENTS.md) · [목표](GOAL.md) · [스킬](SKILLS.md) · [로고 원본](assets/brand/tech-handbook.svg)
