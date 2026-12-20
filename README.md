@@ -9,7 +9,7 @@
 =============================================================================
 -->
 
-# tech-handbook
+# <img src="assets/brand/tech-handbook.svg" alt="" width="36" height="36"> tech-handbook
 
 교육·강의·학습·기술 면접을 위해 핵심 개념과 질문에 내 말로 답을 쓰는 공개 핸드북임
 
