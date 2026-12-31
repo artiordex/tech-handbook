@@ -1,0 +1,13 @@
+{
+  "name": "tech-handbook",
+  "private": true,
+  "scripts": {
+    "build": "tsc -p web && node scripts/build.mjs",
+    "test": "npm run build && python3 tests/handbook.py",
+    "preview": "npm run build && python3 -m http.server 4176 --bind 127.0.0.1 --directory dist/handbook-preview"
+  },
+  "devDependencies": {
+    "markdown-it": "15.2.1",
+    "typescript": "5.9.3"
+  }
+}

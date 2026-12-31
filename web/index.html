@@ -1,0 +1,201 @@
+<!doctype html>
+<!--
+파일명: index.html | 경로: web/index.html
+목적: 강의 핸드북의 문서 탐색과 기기 안에서 쓰는 교안·수강 노트 화면을 구성함
+작성자: AI전략팀 | 작성일: 2026-12-27 | 수정일: 2026-12-27
+-->
+<html lang="ko">
+<head>
+  <meta charset="utf-8">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; font-src data:; img-src data:; base-uri 'none'; form-action 'none'">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>tech-handbook</title>
+  <link rel="icon" href="{{MARK}}">
+  <style>{{STYLES}}</style>
+</head>
+<body>
+  <svg class="icons" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+    <symbol id="book" viewBox="0 0 36 32">
+      <path fill="#fff" d="M1 2h12l4 2v26l-4-2H1zM19 4l4-2h12v26H23l-4 2z"/>
+      <path fill="#54d7f5" d="M24 1h7v15l-3.5-3-3.5 3z"/>
+      <path fill="none" stroke="#13224e" stroke-width="2" d="M5 9h8M5 14h8M5 19h5"/>
+    </symbol>
+    <symbol id="glass" viewBox="0 0 24 24"><circle cx="10" cy="10" r="7"/><path d="m15 15 6 6"/></symbol>
+    <symbol id="mark" viewBox="0 0 24 24"><path d="M5 3h14v18l-7-5-7 5z"/></symbol>
+    <symbol id="bars" viewBox="0 0 24 24"><path d="M3 5h18M3 12h18M3 19h18"/></symbol>
+    <symbol id="arrow" viewBox="0 0 24 24"><path d="M3 12h18m-7-7 7 7-7 7"/></symbol>
+    <symbol id="close" viewBox="0 0 24 24"><path d="M5 5l14 14M19 5 5 19"/></symbol>
+  </svg>
+  <a class="skip" href="#reading">본문으로 이동</a>
+  <header>
+    <div class="wrap bar">
+      <a href="#lesson" class="brand" aria-label="tech-handbook 첫 화면">
+        <svg aria-hidden="true"><use href="#book"/></svg>tech-handbook
+      </a>
+      <nav aria-label="주 메뉴" id="nav"></nav>
+      <div class="utilities">
+        <button id="search" aria-label="전체 검색" aria-keyshortcuts="Control+k Meta+k">
+          <svg><use href="#glass"/></svg><span>Ctrl K</span>
+        </button>
+        <button id="shelf" aria-label="북마크 목록" title="북마크 목록"><svg><use href="#mark"/></svg></button>
+        <button id="menu" aria-expanded="false" aria-controls="nav" aria-label="메뉴"><svg><use href="#bars"/></svg></button>
+      </div>
+    </div>
+  </header>
+  <main class="wrap">
+    <div class="column">
+      <section class="banner">
+        <div><span class="course-label">COURSE HANDBOOK</span><h1 tabindex="-1"></h1><p></p><button class="course-open" type="button">교안 작성 시작하기 →</button></div>
+        <svg class="lesson-art" aria-hidden="true" viewBox="0 0 520 500">
+          <circle cx="262" cy="248" r="212" fill="#f4cc76"/>
+          <g transform="rotate(-10 260 280)" stroke="#332c26" stroke-width="4">
+            <path fill="#372f2a" d="M40 143 Q165 117 260 175 Q361 120 480 143 V398 Q357 371 266 422 H250 Q145 371 40 398Z"/>
+            <path fill="#dd512c" d="M40 130 Q165 103 260 162 Q361 107 480 130 V385 Q357 358 266 409 H250 Q145 358 40 385Z"/>
+            <path fill="#fbe3bf" d="M56 116 Q163 92 260 159 Q361 92 464 116 V366 Q359 344 260 399 Q156 344 56 366Z"/>
+            <path fill="#fffcf1" d="M70 97 Q172 82 260 152 Q348 82 450 97 V348 Q352 334 260 394 Q165 334 70 348Z"/>
+            <path d="M260 152V394"/>
+            <path d="M100 143Q166 142 218 176 M100 165Q166 164 218 198 M100 187Q166 186 199 210 M300 300Q355 263 420 264 M300 323Q355 286 405 287" stroke-width="5"/>
+            <path fill="#e45b32" d="M100 305V237Q161 234 223 273V341Q161 302 100 305Z" stroke="none"/>
+            <path d="M119 288L152 269L173 295L204 281" stroke="#fff4df" stroke-width="6"/>
+            <circle cx="358" cy="194" r="50" fill="#456eae"/>
+            <path d="M345 171L381 193L345 216Z" fill="#fffcf1" stroke="none"/>
+            <path d="M394 344L394 414L411 397L428 411L428 345Z" fill="#e5522e"/>
+          </g>
+          <path d="M126 46L146 92M69 95L108 115M192 35L188 75" stroke="#362e25" stroke-width="7"/>
+          <path fill="#332c26" d="M438 32Q440 69 479 75Q441 81 438 119Q432 82 397 75Q433 69 438 32"/>
+        </svg>
+        <picture aria-hidden="true">
+          <source media="(prefers-reduced-motion: reduce)" srcset="{{STILL}}">
+          <img src="{{MOTION}}" alt="" width="206" height="206">
+        </picture>
+        <picture aria-hidden="true" hidden>
+          <source media="(prefers-reduced-motion: reduce)" srcset="{{CLASSROOM}}">
+          <img src="{{CLASSROOM_MOTION}}" alt="" width="206" height="206">
+        </picture>
+      </section>
+      <section class="panel catalog" id="catalog">
+        <section class="write-start" id="lesson-files" aria-labelledby="lesson-heading" hidden>
+          <div>
+            <h2 id="lesson-heading">한 차시 교안 쓰기</h2>
+            <p>수강 대상과 학습 목표를 정하고 내 말로 설명을 씁니다</p>
+          </div>
+          <div class="write-buttons">
+            <button class="primary" id="resume-lesson" hidden>교안 이어 쓰기</button>
+            <button class="primary" id="new-lesson">새 교안 쓰기</button>
+            <button id="open-lesson">내 교안 열기</button>
+          </div>
+          <input id="lesson-file" type="file" accept=".md,.markdown" hidden>
+          <p id="lesson-error" role="alert" hidden></p>
+        </section>
+        <section class="write-start" id="study-files" aria-labelledby="study-heading" hidden>
+          <div>
+            <h2 id="study-heading">차시별 수강 노트 쓰기</h2>
+            <p>강좌명과 차시를 적고 이해한 내용과 남은 질문을 정리합니다</p>
+          </div>
+          <div class="write-buttons">
+            <button class="primary" id="resume-note" hidden>수강 노트 이어 쓰기</button>
+            <button class="primary" id="new-note">새 수강 노트 쓰기</button>
+            <button id="open-note">수강 노트 열기</button>
+          </div>
+          <input id="study-file" type="file" accept=".md,.markdown" hidden>
+          <p id="study-error" role="alert" hidden></p>
+        </section>
+        <div class="line">
+          <h2 id="section-name"></h2>
+          <label for="filter">제목 검색</label>
+          <input id="filter" type="search" placeholder="제목으로 찾기" aria-label="목록 검색" autocomplete="off">
+        </div>
+        <div class="list" id="list"></div>
+      </section>
+      <section class="panel reader" id="reading" tabindex="-1">
+        <div class="tools">
+          <span id="badge"></span><span id="path"></span>
+          <div class="controls">
+            <button id="smaller" aria-label="본문 글자 작게">A−</button>
+            <button id="larger" aria-label="본문 글자 크게">A+</button>
+            <button id="print">인쇄</button>
+            <button id="bookmark" aria-label="북마크 저장">북마크</button>
+            <button id="raw" aria-pressed="false">원문</button>
+            <button id="download" title="Markdown 내려받기">Markdown ↓</button>
+          </div>
+        </div>
+        <p id="storage-notice" role="status" hidden></p>
+        <div id="platform-tools" hidden>
+          <div class="line">
+            <h2>플랫폼별 운영안 찾기</h2>
+            <input type="search" id="find-platform" placeholder="이름으로 찾기" aria-label="플랫폼 이름 검색">
+          </div>
+          <div id="formats" aria-label="운영안 필터"></div>
+        </div>
+        <article></article>
+        <p id="empty" hidden>조건에 맞는 플랫폼이 없습니다</p>
+        <a id="next"></a>
+      </section>
+    </div>
+    <aside>
+      <div class="identity">
+        <img src="{{MARK}}" width="36" height="36" alt="">
+        <div><strong>tech-handbook</strong><small>내 강의 교안 · 수강 노트</small></div>
+      </div>
+      <a class="guide" href="#platforms">플랫폼별 운영안 찾기 <svg><use href="#arrow"/></svg></a>
+      <div class="side-group" id="toc"><h3>이 글의 목차</h3><div></div></div>
+      <div class="side-group"><h3 id="related"></h3><div id="more"></div></div>
+      <div class="side-group"><h3 id="resource-title">참고 자료</h3><div id="resources"></div></div>
+    </aside>
+  </main>
+  <button id="top" title="맨 위로"><svg><use href="#arrow"/></svg>위로</button>
+  <dialog id="finder" aria-labelledby="finder-title">
+    <div class="line"><h2 id="finder-title"></h2><button aria-label="닫기" id="dismiss"><svg><use href="#close"/></svg></button></div>
+    <div id="scope" aria-label="문서 구분">
+      <button data-group="all" aria-pressed="true">전체</button>
+      <button data-group="teach" aria-pressed="false">내 강의 교안</button>
+      <button data-group="study" aria-pressed="false">수강 노트</button>
+    </div>
+    <input id="query" type="search" autocomplete="off" placeholder="제목, 본문, 플랫폼 검색" aria-label="전체 검색어" aria-controls="results" aria-describedby="search-help">
+    <p id="search-help" class="visually-hidden">키보드 위아래 방향키로 결과를 선택하고 Enter로 열 수 있습니다</p>
+    <p id="result-count" class="visually-hidden" role="status" aria-atomic="true"></p>
+    <div class="list" id="results"></div>
+  </dialog>
+  <dialog id="note-viewer" aria-labelledby="note-name" aria-describedby="draft-hint" spellcheck="false">
+    <div class="line write-title">
+      <h2 id="note-name"></h2>
+      <span id="draft-state" role="status"></span>
+      <button id="close-note" aria-label="작성 창 닫기" title="닫고 이 탭에서 이어 쓰기"><svg><use href="#close"/></svg></button>
+    </div>
+    <p id="draft-hint">이 탭에서만 작성합니다. 자동 저장되지 않으니 탭을 닫거나 새로 고치기 전에 내려받으세요</p>
+    <p id="opened-name" hidden></p>
+    <div id="draft-fields">
+      <label><span id="first-label"></span><input id="draft-first" autocomplete="off"></label>
+      <label><span id="second-label"></span><input id="draft-second" autocomplete="off"></label>
+      <label><span id="title-label"></span><input id="draft-title" autocomplete="off"></label>
+    </div>
+    <div class="write-modes" role="group" aria-label="작성 화면">
+      <button data-mode="edit" aria-controls="note-editor">편집</button>
+      <button data-mode="preview" aria-controls="note-body">미리보기</button>
+      <button data-mode="both" aria-controls="note-editor note-body">나란히</button>
+      <button id="discard-draft" hidden>작성 내용 지우기</button>
+    </div>
+    <div id="draft-panes">
+      <textarea id="note-editor" aria-label="Markdown 본문" autocomplete="off" autocapitalize="off" autocorrect="off" spellcheck="false" placeholder="Markdown으로 직접 작성하세요"></textarea>
+      <article id="note-body" aria-label="Markdown 미리보기" tabindex="0"></article>
+    </div>
+    <div class="save-row">
+      <label for="draft-filename">파일명</label>
+      <div class="filename"><input id="draft-filename" autocomplete="off" autocapitalize="off" aria-describedby="save-location"><span>.md</span></div>
+      <button class="primary" id="save-draft" aria-keyshortcuts="Control+s Meta+s" title="Ctrl S 또는 ⌘ S">.md 내려받기</button>
+    </div>
+    <p id="save-location"></p>
+    <p id="size-notice" role="status" hidden>2 MiB가 넘어 이 화면에서 다시 열 수 없습니다. 원문 전체를 내려받은 뒤 작은 파일로 나누세요</p>
+    <p id="write-error" role="alert" hidden></p>
+    <div id="download-result" hidden>
+      <span role="status">다운로드를 요청했습니다. 브라우저에서 저장된 파일을 확인하세요</span>
+      <button id="finish-draft">파일 확인 후 마치기</button>
+    </div>
+  </dialog>
+  <script type="application/json" id="data">{{DATA}}</script>
+  <script>{{MARKDOWN}}</script>
+  <script>{{SCRIPT}}</script>
+  <script type="text/plain" id="font-license">{{LICENCE}}</script>
+  <script type="text/plain" id="markdown-license">{{MARKDOWN_LICENSE}}</script>
+</body>
+</html>

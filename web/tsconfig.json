@@ -1,0 +1,11 @@
+{
+  "compilerOptions": {
+    "target": "ES2021",
+    "lib": ["DOM", "DOM.Iterable", "ES2021"],
+    "module": "none",
+    "strict": true,
+    "noEmitOnError": true,
+    "outFile": "../dist/handbook.js"
+  },
+  "files": ["writer.ts", "handbook.ts"]
+}

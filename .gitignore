@@ -1,3 +1,11 @@
+# Local Obsidian workspace and deleted notes
+/.obsidian/
+/.trash/
+
+# Personal course notes stay in this vault
+/study/*
+!/study/.gitkeep
+
 # Logs
 logs
 *.log

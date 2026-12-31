@@ -1,0 +1,345 @@
+/* 파일명: styles.css | 경로: web/styles.css
+   목적: 기술 핸드북의 문서 목록, 작성 창, 본문, 목차와 인쇄 화면을 정의함
+   작성자: AI전략팀 | 작성일: 2026-12-27 | 수정일: 2026-12-27 */
+@font-face {
+  font-family: "Nanum Myeongjo";
+  font-weight: 700;
+  src: url("{{FONT}}") format("woff2");
+  font-display: swap;
+}
+:root {
+  --nav: #151c43;
+  --ink: #101f39;
+  --indigo: #03045e;
+  --accent: #023e8a;
+  --muted: #536882;
+  --link: #0077b6;
+  --border: #dde5ee;
+  --paper: #f6f8fb;
+  --serif: "Nanum Myeongjo", serif;
+  --header: 68px;
+  font: 16px/1.7 "Pretendard Variable", "Apple SD Gothic Neo", "Noto Sans KR", "Malgun Gothic", system-ui, sans-serif;
+  color: var(--ink);
+  word-break: keep-all;
+  overflow-wrap: anywhere;
+  background: var(--paper);
+}
+* { box-sizing: border-box }
+body, h1, h2, h3, p { margin: 0 }
+body:has(dialog[open]) { overflow: hidden }
+[hidden], .icons { display: none !important }
+.visually-hidden, .skip:not(:focus) { position: absolute; width: 1px; height: 1px; clip-path: inset(50%); overflow: hidden }
+.skip:focus { position: fixed; z-index: 10; background: white; padding: 12px }
+:focus-visible { outline: 3px solid #0a92c8; outline-offset: 3px }
+::selection { background: #a9dbf5; color: #051245 }
+a { color: var(--accent); text-decoration: none }
+a:hover { color: var(--link) }
+button, input, textarea { font: inherit; color: inherit; border: 1px solid #d5dee9; border-radius: 2px; min-width: 0 }
+button, .guide, #next, .side-group a { display: inline-flex; align-items: center; gap: 6px }
+button { cursor: pointer; background: white; justify-content: center }
+button:hover:not(:disabled), button[aria-pressed=true] { background: #edf5ff; color: var(--accent); border-color: #86bce3 }
+button:disabled { opacity: .5; cursor: default }
+input { background: var(--paper); padding: 6px 12px; width: 200px; font-size: 14px; height: 35px }
+input::placeholder { color: #5d7190 }
+svg { width: 17px; height: 17px; flex: none; fill: none; stroke: currentColor; stroke-width: 1.7; stroke-linecap: round; stroke-linejoin: round }
+h1, h2, h3 { font-family: var(--serif); letter-spacing: -.035em; line-height: 1.38 }
+.wrap { width: min(90%, 1440px); margin-inline: auto }
+header { height: var(--header); background: var(--nav); position: sticky; top: 0; z-index: 5; border-bottom: 1px solid #253c61 }
+.bar, .utilities, .brand, #nav, #nav a { display: flex; align-items: center }
+.bar { height: 100%; gap: clamp(24px, 3vw, 48px) }
+.brand { gap: 10px; font: 750 25px/1.1 Arial, sans-serif; color: #fff; letter-spacing: -.045em; white-space: nowrap }
+.brand:hover { color: #fff }
+.brand svg { width: 33px; height: 32px; stroke: none }
+#nav { gap: clamp(18px, 2.1vw, 34px); height: 100% }
+#nav a { color: #b9cfe7; height: 100%; font-size: 15px; position: relative; white-space: nowrap }
+#nav a:hover, #nav a[aria-current] { color: white }
+#nav a[aria-current] { font-weight: 700 }
+#nav a[aria-current]::after { content: ""; position: absolute; inset: auto 0 0; height: 2px; background: #65daf2 }
+.utilities { margin-left: auto; gap: 9px }
+.utilities button { font-size: 13px; color: #e7f1ff; padding: 0 10px; height: 35px; border-color: #ffffff2e; background: #ffffff0b }
+.utilities button:hover:not(:disabled) { background: #ffffff18; color: #fff; border-color: #ffffff70 }
+.utilities svg { width: 16px; height: 16px }
+#shelf.filled svg { fill: #77d9ee; color: #77d9ee }
+#menu { display: none }
+main { padding-top: clamp(28px, 3.1vw, 48px); padding-bottom: 6rem; display: grid; grid-template-columns: minmax(0, 1fr) clamp(220px, 17vw, 265px); gap: clamp(32px, 3.9vw, 62px) }
+.column { min-width: 0 }
+.banner {
+  background: radial-gradient(ellipse at 100% 0%, #184782 0%, transparent 55%),
+    linear-gradient(110deg, #031437, #021440 47%, #052458 70%, #0c5d89);
+  position: relative; display: flex; align-items: center; isolation: isolate;
+  color: #fff; min-height: clamp(206px, 16vw, 245px);
+  padding: 34px 27% 34px clamp(28px, 2.8vw, 44px);
+  overflow: hidden; border-radius: 3px;
+  box-shadow: 0 14px 26px -20px #0c255e77, inset 0 2px 0 #1d6fa44d;
+}
+.banner::before, .banner::after { content: ""; position: absolute; z-index: -1; inset: 7% 0 0 auto; width: 24.5%; border: 1px solid #a2ddff10; border-width: 1px 0 0 1px; background: #4aa5d009 }
+.banner::after { top: 21%; width: 21%; background: #011a4012 }
+.banner > div { position: relative; z-index: 1 }
+.banner h1 { font-size: clamp(34px, 3vw, 46px); line-height: 1.27; letter-spacing: -.045em }
+.banner p { color: #d0e3f9; font-size: 17px; margin-top: 14px; line-height: 1.8; text-wrap: balance }
+.banner picture { position: absolute; display: grid; place-items: center; top: 0; right: 0; width: 25%; height: 100% }
+.banner img { width: min(78%, 190px); height: auto; filter: drop-shadow(1px 9px 14px #00133055) }
+.panel { background: white; border: 1px solid #0f1d3315; box-shadow: 0 1px 2px #03045e08, 0 10px 28px -19px #03045e12; border-radius: 3px; margin-top: 24px }
+.catalog { padding: clamp(22px, 2.3vw, 35px) }
+.line { display: flex; align-items: center; column-gap: 12px; row-gap: 10px; flex-wrap: wrap }
+.line h2 { margin-right: auto; font-size: clamp(24px, 2.08vw, 32px) }
+.line label { font-size: 13px; color: var(--muted) }
+.list { margin-top: 14px; border-top: 1px solid var(--border) }
+.column :is(a, button, input) { scroll-margin-top: calc(var(--header) + 12px) }
+.list a { display: flex; align-items: center; gap: 16px; min-height: 54px; border-bottom: 1px solid #eff2f6; padding: 12px 8px; color: #2e4768 }
+.list a:last-child { border-bottom-color: transparent }
+.list a span { font: 700 13px/1.6 Consolas, monospace; color: var(--muted) }
+.list a strong { font-weight: 500 }
+.list a small { margin-left: auto; font-size: 13px; color: var(--muted) }
+.list a svg { color: #91a7c0; transition: transform .15s ease }
+.list a:hover, .list a[aria-current] { background: #f6f8fb; color: var(--indigo) }
+.list a[aria-current] strong { font-weight: 700 }
+.list a[aria-current] span, .list a[aria-current] svg, .list a:hover svg { color: var(--indigo) }
+.list a:hover svg, .side-group a:hover svg { transform: translateX(3px) }
+.list > p, #empty { padding: 16px 0; font-size: 15px; color: var(--muted) }
+aside { min-width: 0; align-self: start; position: sticky; top: calc(var(--header) + 28px); padding: 4px 2px 30px; max-height: calc(100vh - var(--header) - 42px); overflow-y: auto; scrollbar-width: thin }
+.identity { display: flex; align-items: center; gap: 12px }
+.identity strong { color: var(--indigo); display: block; font: 700 16px/1.4 var(--serif) }
+.identity small { display: block; color: var(--muted); font-size: 13px }
+.guide { margin-top: 11px; font-size: 14px }
+.side-group { border-top: 1px solid var(--border); margin-top: 21px; padding-top: 19px }
+.side-group h3 { font-family: inherit; font-size: 13px; color: #506683; margin-bottom: 9px; letter-spacing: .02em }
+.side-group a { width: 100%; color: #385273; font-size: 14px; line-height: 1.55; padding: 6px 4px 6px 0; justify-content: space-between }
+.side-group svg { width: 14px; transition: transform .15s }
+.side-group a:hover, .side-group a.current { color: var(--indigo) }
+#toc a { padding-left: 13px; position: relative }
+#toc a.current { font-weight: 700 }
+#toc a.current::before { content:""; position:absolute; width:4px; height:4px; border-radius:50%; background:currentColor; left:0; top:15px }
+.reader { padding: clamp(26px, 3.15vw, 48px) }
+.reader, article h2 { scroll-margin-top: calc(var(--header) + 22px) }
+.tools, .controls, #formats { display: flex; flex-wrap: wrap; align-items: center; gap: 7px }
+.tools { gap: 12px; padding-bottom: 18px; border-bottom: 1px solid var(--border); font-size: 13px; color: var(--muted); margin-bottom: 25px }
+.controls { margin-left: auto }
+.controls button, #formats button { color: #32496b; padding: 2px 9px; min-height: 28px; font-size: 13px; font-weight: 650 }
+#badge { color: var(--accent); background: #eff6ff; border: 1px solid #cfdef0; border-radius: 2px; font-size: 12px; font-weight: 700; padding: 1px 8px }
+#path { font: 13px/1.5 Consolas, monospace; min-width: 0 }
+#formats { margin: 17px 0 }
+#formats button { padding: 6px 12px; border-radius: 2px }
+#formats button[aria-pressed=true] { color: white; background: var(--accent); border-color: var(--accent) }
+article { color: #243a56; line-height: 1.86 }
+article h1, #platform-tools h2 { font-size: 2em; color: var(--indigo) }
+article h2 { font-size: 1.46em; color: var(--ink); padding: 0 0 10px; border-bottom: 1px solid var(--border); margin: 34px 0 15px }
+article h3 { font-size: 1.12em; margin: 26px 0 10px }
+article p, article ol, article ul { margin: 16px 0 }
+article li { padding-left: 4px; margin: 6px 0 }
+article ul, article ol { padding-left: 23px }
+article li::marker { color: #567694 }
+article li.check { list-style-type: "□ " }
+article a { text-decoration: underline; text-decoration-color: #c0d5e8; text-underline-offset: 4px }
+article a[target]::after { content: " ↗"; font-size: .78em; vertical-align: top }
+code, pre { font: .9em/1.65 Consolas, monospace; background: #eff5fb; border-radius: 2px; color: #204d76 }
+code { padding: .15em .35em }
+pre { padding: 20px; overflow-x: auto }
+pre code { font-size: 1em; padding: 0 }
+pre.source { white-space: pre-wrap; overflow-wrap: anywhere }
+.table-scroll { overflow: auto; margin: 14px 0 18px }
+table { border-collapse: collapse; border-top: 2px solid #324f75; width: 100%; font-size: .92em; text-align: left; line-height: 1.6 }
+th, td { border-bottom: 1px solid var(--border); padding: 13px 14px; min-width: 98px; vertical-align: middle }
+th { background: #eff5fb; font-size: .95em }
+td a { font-weight: 600 }
+#platform-tools:not([hidden]) + article td:last-child { white-space: nowrap }
+#platform-tools:not([hidden]) + article td:first-child { color: var(--muted) }
+#next { display: flex; justify-content: flex-end; padding-top: 20px; border-top: 1px solid var(--border); margin-top: 36px; font-size: 15px; font-weight: 700 }
+#next span { font-weight: 500; color: var(--muted); font-size: 13px; margin-right: 8px }
+#top { position: fixed; bottom: 24px; right: 14px; background: #fff; border-color: #dae4ef; font-weight: 700; font-size: 12px; color: #374e70; flex-direction: column; gap: 0; width: 46px; height: 50px; box-shadow: 0 3px 12px #111c4212 }
+#top svg { transform: rotate(-90deg) }
+dialog { width: min(94%, 670px); padding: 28px; top: 12%; margin: 0 auto; max-height: 78vh; border: 0; border-radius: 4px; color: var(--ink); box-shadow: 0 12px 50px #00073825 }
+dialog::backdrop { background: #06112e7a }
+dialog input { width: 100%; height: 44px; margin-top: 18px; font-size: 16px }
+#dismiss, #close-note { width: 33px; height: 33px }
+#scope { display: flex; flex-wrap: wrap; gap: 6px; margin: 18px 0 -6px }
+#scope button { font-size: 14px; padding: 5px 12px }
+#scope button[aria-pressed=true] { color: white; background: var(--accent); border-color: var(--accent) }
+.write-start, .write-buttons, .write-modes, .save-row, #download-result { display: flex; align-items: center; gap: 8px; flex-wrap: wrap }
+.write-start { gap: 14px; margin-bottom: 26px; padding: 18px 20px; background: #eff5fb; border-left: 3px solid var(--link) }
+.write-start > div:first-child { flex: 1 1 260px }
+.write-start h2 { color: var(--indigo); font-size: 21px }
+.write-start p, #resources p, #note-viewer > p { color: var(--muted); font-size: 14px; margin-top: 5px }
+.write-start button, #note-viewer button { min-height: 40px; padding: 5px 14px; font-size: 14px; font-weight: 650; color: var(--accent) }
+button.primary, #note-viewer button.primary, #note-viewer button[aria-pressed=true] { color: white; background: var(--accent); border-color: var(--accent) }
+button.primary:hover:not(:disabled), #note-viewer button.primary:hover { background: var(--indigo); color: white }
+.write-start [role=alert], #note-viewer #write-error { color: #922929; flex-basis: 100% }
+.write-start [role=alert] a { display: inline-block; font-weight: 650; text-decoration: underline }
+#note-viewer { width: min(94%, 1160px); max-height: 94vh; max-height: 94dvh; top: 0; margin: auto; padding: 22px 26px }
+.write-title { padding-bottom: 10px; border-bottom: 1px solid var(--border); margin-bottom: 9px }
+.write-title h2 { color: var(--indigo); font-size: 24px }
+#draft-state { color: var(--accent); background: #eff5fb; font-size: 13px; padding: 3px 8px; border-radius: 2px }
+#note-viewer #close-note { width: 40px; padding: 0 }
+#draft-fields { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 12px; margin-top: 12px }
+#note-viewer label { font-weight: 600; font-size: 14px; color: #32496b }
+#note-viewer input { margin: 0; padding: 5px 10px; height: 40px; font-weight: 400 }
+#draft-fields label span { display: block; margin-bottom: 3px }
+.write-modes { margin: 14px 0 10px; gap: 6px }
+#note-viewer .write-modes button { min-height: 34px; padding: 3px 13px }
+#note-viewer #discard-draft { margin-left: auto; color: #8a3939; border-color: transparent; font-weight: 500 }
+#draft-panes { display: grid; grid-auto-columns: minmax(0, 1fr); grid-auto-flow: column; gap: 16px; height: clamp(250px, calc(100vh - 420px), 590px); height: clamp(250px, calc(100dvh - 420px), 590px) }
+#note-editor, #note-body { height: 100%; min-height: 0; width: 100%; overflow: auto; padding: 18px; border: 1px solid #c7d6e4 }
+#note-editor { resize: none; font-family: Consolas, monospace; font-size: 16px; line-height: 1.75; tab-size: 2; background: #fafbfd; word-break: normal }
+#note-body > :first-child { margin-top: 0 }
+#note-body h1 { font-size: 1.65em }
+#note-body h2 { font-size: 1.25em }
+.save-row { margin: 16px 0 6px }
+.filename { display: flex; align-items: center; gap: 6px; flex: 1; min-width: 0; color: var(--muted) }
+.filename input { flex: 1; color: var(--ink) }
+.filename span { white-space: nowrap }
+#download-result { margin-top: 10px; color: var(--accent); font-size: 14px; justify-content: space-between }
+@media (max-width: 899px) {
+  #note-viewer button[data-mode=both] { display: none }
+}
+@media (max-width: 1160px) {
+  .wrap { width: 93% }
+  .bar { gap: 22px }
+  .brand { font-size: 22px; gap: 7px }
+  #nav { gap: 16px }
+  #nav a { font-size: 14px }
+  main { gap: 30px; grid-template-columns: minmax(0, 1fr) 204px }
+  .banner { padding-left: 28px; min-height: 200px }
+  .banner p { font-size: 16px }
+  .reader { padding: 26px }
+  .list a { gap: 10px }
+  .list a small { max-width: 45%; text-align: right }
+  .controls { margin: 0 }
+  #top { right: 9px; width: 38px; height: 43px }
+}
+@media (max-width: 960px) {
+  main { display: block; padding: 24px 0 52px }
+  aside { display: none }
+  .utilities span { display: none }
+  .utilities button { width: 34px }
+  .tools { justify-content: space-between }
+  .brand { font-size: 21px }
+  .bar { gap: 15px }
+  #nav { gap: 13px }
+  #nav a { font-size: 13px }
+}
+@media (max-width: 850px) {
+  :root { --header: 58px }
+  #menu { display: flex }
+  #nav { display: none; height: auto; background: var(--nav); padding: 10px 4% 22px; gap: 0; top: var(--header); left: 0; right: 0; position: absolute; box-shadow: 0 12px 22px #1428472b }
+  #nav.open { display: block; max-height: calc(100vh - var(--header)); max-height: calc(100dvh - var(--header)); overflow-y: auto; overscroll-behavior: contain }
+  #nav a { font-size: 16px; min-height: 44px; border-top: 1px solid #ffffff1a }
+  #nav a[aria-current]::after { width: 24px }
+}
+@media (max-width: 650px) {
+  :root { font-size: 15px }
+  .wrap { width: 92% }
+  .brand { font-size: 20px }
+  .brand svg { width: 26px }
+  .utilities { gap: 6px }
+  .utilities button { width: 33px; height: 33px }
+  .bar { gap: 6px }
+  main { padding-top: 16px }
+  .banner { padding: 22px 29% 22px 20px; min-height: 164px }
+  .banner h1 { font-size: 27px }
+  .banner p { font-size: 14px; margin-top: 10px; line-height: 1.6 }
+  .banner picture { width: 31% }
+  .banner img { width: 96% }
+  .banner::before { width: 30% }
+  .banner::after { width: 26% }
+  .panel, dialog { padding: 20px 16px }
+  .panel { margin-top: 16px }
+  .line { gap: 8px }
+  .line label { display: none }
+  .line input { width: 44%; font-size: 14px; padding: 5px 8px }
+  .line h2 { font-size: 21px }
+  .list { margin-top: 12px }
+  .list a { gap: 9px; padding: 12px 4px; min-height: 48px; font-size: 15px }
+  .list a svg { margin-left: auto }
+  .list a small { display: none }
+  #results a small { display: inline; font-size: 12px; min-width: 66px }
+  #results a svg { margin-left: 0 }
+  .write-start { padding: 14px; gap: 10px; margin-bottom: 20px }
+  .write-start h2 { font-size: 18px }
+  .write-buttons { width: 100%; gap: 6px }
+  .write-buttons button { flex: 1 1 auto; min-height: 44px; padding: 6px 9px }
+  .write-buttons button[id^=resume] { flex-basis: 100% }
+  #note-viewer { width: 100%; max-width: 100%; max-height: 100vh; max-height: 100dvh; padding: 14px; border-radius: 0 }
+  #note-viewer > p { font-size: 13px; line-height: 1.55 }
+  #note-viewer .line { gap: 6px }
+  .write-title h2 { font-size: 19px }
+  #draft-state { padding: 3px 5px; font-size: 12px }
+  #draft-fields { grid-template-columns: 1.2fr 1fr; gap: 6px 10px }
+  #draft-fields label:last-child { grid-column: 1/-1 }
+  #note-viewer .write-modes button { min-height: 40px; padding: 3px 9px }
+  #note-viewer #discard-draft { padding-inline: 3px; font-size: 13px }
+  #note-editor, #note-body { padding: 12px }
+  #draft-panes { height: clamp(230px, calc(100dvh - 478px), 520px) }
+  .save-row { margin-top: 12px }
+  #note-viewer #save-draft { width: 100%; min-height: 44px }
+  .tools { justify-content: flex-start; gap: 9px; padding-bottom: 14px; margin-bottom: 18px }
+  .controls { gap: 4px }
+  .controls button { padding: 3px 6px; font-size: 12px; min-height: 31px }
+  #path { font-size: 12px }
+  #formats { display: grid; grid-template-columns: repeat(2, 1fr); margin: 12px 0; gap: 6px }
+  #formats button { font-size: 12px; padding: 5px 8px }
+  article h1, #platform-tools h2 { font-size: 1.5em }
+  #find-platform { width: 100% }
+  article h2 { font-size: 1.22em; margin-top: 26px }
+  td, th { min-width: 88px; padding: 10px 8px; font-size: .94em }
+  #platform-tools:not([hidden]) + article table { display: block }
+  #platform-tools:not([hidden]) + article tbody { display: block }
+  #platform-tools:not([hidden]) + article thead { position: absolute; width: 1px; height: 1px; clip-path: inset(50%); overflow: hidden }
+  #platform-tools:not([hidden]) + article tr { display: grid; grid-template-columns: minmax(0,1fr) auto; padding: 13px 0; border-bottom: 1px solid var(--border) }
+  #platform-tools:not([hidden]) + article td { border: 0; padding: 2px 0 }
+  #platform-tools:not([hidden]) + article td:first-child { padding-right: 8px }
+  #platform-tools:not([hidden]) + article td:nth-child(2) { grid-row: 2; grid-column: 1 / -1 }
+  #platform-tools:not([hidden]) + article td:last-child { font-size: .87em; text-align: right }
+  #top { bottom: 8px }
+}
+@media (max-width: 355px) {
+  :root { --header: 80px }
+  .bar { flex-direction: column; justify-content: center; gap: 4px }
+  .brand { font-size: clamp(14px, 5.5vw, 20px) }
+  .utilities { margin-left: 0 }
+  .line #filter { width: 100% }
+  #finder { width: 100%; max-width: 100%; padding: 12px }
+  #results a { display: grid; grid-template-columns: 1fr auto; gap: 4px }
+  #results a strong, #results a small { grid-column: 1 / -1 }
+  #results a small { min-width: 0; margin-left: 0 }
+  #results a svg { grid-area: 1 / 2 }
+}
+@media (prefers-reduced-motion: reduce) { * { transition: none !important } }
+@media print {
+  header, .banner, .catalog, .tools, aside, #top, #next, #formats, #find-platform, dialog { display: none !important }
+  :root { background: white }
+  main.wrap, .reader { display: block; width: 100%; padding: 0; margin: 0; box-shadow: none; border: 0 }
+  .table-scroll, pre { overflow: visible; white-space: pre-wrap; overflow-wrap: anywhere }
+  h2, h3 { break-after: avoid }
+  tr { break-inside: avoid }
+}
+
+.course-label,.course-open,.lesson-art { display:none }
+@media screen {
+  :root { scrollbar-gutter: stable }
+  main.landing {padding-top:0}
+  .landing .column {display:contents}
+  .landing .banner {
+    grid-column:1/-1; min-height:calc(100svh - var(--header)); border-radius:0;
+    margin-inline:calc(50% - 50vw); padding:48px 48vw 48px max(6vw,(100vw - 1320px)/2);
+    background:#fff5e4; color:#36281f;box-shadow:none;border-bottom:1px solid #dac3a8
+  }
+  :root {--nav:#39291f;--paper:#fffaf1;--accent:#9e341e;--link:#a53517}
+  header {border-color:#604839}
+  #nav a {color:#eddcc8}
+  #nav a[aria-current]::after {background:#ffb160}
+  .landing .banner::before,.landing .banner::after,.landing .banner picture {display:none}
+  .landing .lesson-art {display:block;position:absolute;right:max(5vw,(100vw - 1380px)/2);width:min(43vw,620px);height:auto;stroke:none}
+  .landing .banner h1 {font:700 clamp(40px,5.4vw,86px)/1.4 var(--serif);letter-spacing:-.065em;margin-top:18px}
+  .landing .banner p {font-size:clamp(17px,1.55vw,23px);word-break:keep-all;color:#665044;max-width:25em}
+  .landing .course-label {display:inline-block;border-block:1px solid;padding:6px 0;letter-spacing:.22em;font-size:12px;color:#a9361a;font-weight:bold}
+  .landing .course-open {display:inline-block;background:#b63b1c;color:white;border:none;margin-top:30px;padding:14px 22px;border-radius:3px;font-weight:700}
+  .landing .course-open:hover {background:#8c2b15;color:white}
+  .landing .reader {grid-column:1}
+  .landing aside {grid-row:2 / span 2;grid-column:2}
+  #lesson-files {scroll-margin-top:calc(var(--header) + 28px)}
+}
+@media screen and (max-width:760px) {
+  .landing .banner {flex-direction:column-reverse;justify-content:center;align-items:stretch;padding:16px 6vw 40px;margin-bottom:24px}
+  .landing .lesson-art {position:static;width:100%;height:36svh;margin-bottom:24px}
+  .landing .banner h1 {font-size:clamp(32px,9vw,48px);margin-top:12px}
+}
